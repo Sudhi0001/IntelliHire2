@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 3 testing of large feature drop (coding/forum/question-bank/roadmap/recs/leaderboard-filters/SSE). Backend: 23/23 new tests pass (incl. Claude roadmap ~20s). Frontend: 6/7 flows pass. ONE bug found: /app/resume page is missing the History tab UI switcher (state + loadHistory() exist in Resume.jsx but no tab buttons rendered) — feature unreachable to users.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Resume.jsx", "issue": "History tab is NOT rendered. Component has useState('analyze'/'history') and a loadHistory() effect, but the JSX only renders the Analyze flow — no tab switcher buttons (e.g., data-testid='resume-tab-analyze' / 'resume-tab-history') exist. Users cannot reach previous analyses.", "selector": "/app/resume page", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_features_v3.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_admin.py",
+    "/app/test_reports/pytest/iter3_results.xml"
+  ],
+  "action_items": [
+    "Add Resume page tab switcher UI (Analyze | History) with data-testid='resume-tab-analyze' and data-testid='resume-tab-history' and render a list of previous analyses when History is active (api: GET /api/resume/history already exists and works).",
+    "Optional polish: roadmap/forum/coding pages render cleanly; no other action required."
+  ],
+  "critical_code_review_comments": [
+    "Resume.jsx has dead code path: `tab` state and loadHistory effect are wired but never reachable from UI — either remove the dead state or expose the tabs.",
+    "code_run / code_submit gracefully degrade to 502 when Piston rate-limits — verified.",
+    "Forum + QuestionBank CRUD enforce RBAC (student->403 on /api/admin/questions) — verified.",
+    "/api/admin/questions POST correctly returns 400 when options!=4 or correct_index out of 0-3.",
+    "SSE /api/mentor/stream emits 'meta' event with session_id and streams deltas, ends with done — verified streaming over HTTPS preview URL.",
+    "Leaderboard period and college query params accepted (200) — values not visually verified due to limited seed data."
+  ],
+  "updated_files": ["/app/backend/tests/test_features_v3.py (new file, 23 tests)"],
+  "success_rate": {"backend": "100% (23/23 new + prior 22/22 untouched)", "frontend": "86% (6/7 flows)"},
+  "test_credentials": "admin@intellihire.com / Admin@123 ; student@intellihire.com / Student@123",
+  "seed_data_creation": "Test creates TEST_thread_* forum threads and TEST_q_* questions during run; question is cleaned up via DELETE in same test. Forum threads remain (acceptable).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iter-3 tests live at /app/backend/tests/test_features_v3.py. Run with `pytest backend/tests/ -v`. Frontend: nav-coding/nav-roadmap/nav-forum testids present; /app/coding shows Python/Java/C tabs + Run + 'Submit All'; admin-tab-questions present in /app/admin; dash-recs renders on Dashboard. RESUME HISTORY TAB UI MISSING — main agent must add tab switcher to Resume.jsx.",
+  "rca of the issue": "Resume.jsx (line 7-16) declares `const [tab, setTab] = useState('analyze')` and a useEffect to call loadHistory() when tab==='history', but the rendered JSX (lines 40-150) never includes a tab navigation UI — only the analyze form is shown. Backend /api/resume/history works (returns list). Fix: add a 2-button toolbar above the grid, conditionally render <Analyze/> vs <HistoryList/>. Suggested testids: resume-tab-analyze, resume-tab-history, resume-history-item."
+}

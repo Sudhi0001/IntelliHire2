@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* IntelliHire Elite Theme */
+
+    --ih-bg: #FFF8E7;
+    --ih-surface: #FFFFFF;
+    --ih-ink: #111111;
+
+    --ih-red: #FF6B35;      /* Primary Orange */
+    --ih-blue: #004E98;     /* Deep Navy */
+    --ih-yellow: #FFD23F;   /* Golden Yellow */
+    --ih-green: #2EC4B6;    /* Teal */
+
+    --background: 45 100% 96%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 20 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 50% 94%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 45 30% 92%;
+    --muted-foreground: 0 0% 35%;
+
+    --accent: 45 100% 62%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 20 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 7%;
+    --input: 0 0% 7%;
+    --ring: 210 100% 30%;
+
+    --radius: 0px;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html, body {
+    margin: 0;
+    background: var(--ih-bg);
+    color: var(--ih-ink);
+    font-family: 'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+}
+
+body { min-height: 100vh; }
+
+::selection { background: var(--ih-yellow); color: var(--ih-ink); -webkit-text-fill-color: var(--ih-ink); }
+::-moz-selection { background: var(--ih-yellow); color: var(--ih-ink); }
+input::selection, textarea::selection { background: var(--ih-yellow); color: var(--ih-ink); }
+.bg-black ::selection, .text-white::selection, [class*="bg-black"] ::selection { background: var(--ih-yellow); color: var(--ih-ink); -webkit-text-fill-color: var(--ih-ink); }
+
+.font-display { font-family: 'Archivo Black', 'Archivo', sans-serif; letter-spacing: -0.02em; }
+.font-mono-ih {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+.label-tag { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.2em; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+
+.brut {
+    border: 2px solid var(--ih-ink);
+    background: var(--ih-surface);
+    box-shadow: 4px 4px 0 0 var(--ih-ink);
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.brut-lg {
+    border: 3px solid var(--ih-ink);
+    background: var(--ih-surface);
+    box-shadow: 8px 8px 0 0 var(--ih-ink);
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.brut-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--ih-ink);
+}
+.brut-pressable:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ih-ink); }
+.brut-pressable:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ih-ink); }
+
+.btn-primary {
+    background: var(--ih-red); color: var(--ih-ink);
+    border: 2px solid var(--ih-ink); box-shadow: 4px 4px 0 0 var(--ih-ink);
+    padding: 0.7rem 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out, background 150ms;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Archivo', sans-serif;
+}
+.btn-primary:hover { background: var(--ih-ink); color: white; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ih-ink); }
+.btn-primary:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ih-ink); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+    background: var(--ih-surface); color: var(--ih-ink);
+    border: 2px solid var(--ih-ink); box-shadow: 4px 4px 0 0 var(--ih-ink);
+    padding: 0.7rem 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Archivo', sans-serif;
+}
+.btn-secondary:hover { background: var(--ih-yellow); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ih-ink); }
+.btn-secondary:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ih-ink); }
+
+.btn-blue {
+    background: var(--ih-blue); color: white;
+    border: 2px solid var(--ih-ink); box-shadow: 4px 4px 0 0 var(--ih-ink);
+    padding: 0.7rem 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Archivo', sans-serif;
+}
+.btn-blue:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ih-ink); }
+.btn-blue:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ih-ink); }
+
+.ih-input {
+    width: 100%;
+    border: 2px solid var(--ih-ink);
+    background: white;
+    padding: 0.8rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    outline: none;
+    border-radius: 0;
+}
+.ih-input:focus { box-shadow: 4px 4px 0 0 var(--ih-blue); border-color: var(--ih-blue); }
+.ih-input::placeholder { color: #999; }
+
+.tag {
+    display: inline-block; padding: 0.2rem 0.55rem;
+    border: 1.5px solid var(--ih-ink); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    background: white;
+}
+.tag-green { background: var(--ih-green); color: white; }
+.tag-red { background: var(--ih-red); color: white; }
+.tag-yellow { background: var(--ih-yellow); }
+.tag-blue {
+    background: var(--ih-blue);
+    color: white;
+}
+/* Recharts override */
+.recharts-cartesian-axis text { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #0A0A0A; }
+.recharts-tooltip-wrapper .custom-tip {
+    background: white; border: 2px solid #0A0A0A; padding: 0.5rem 0.75rem;
+    box-shadow: 4px 4px 0 0 #0A0A0A; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brut, .brut-lg, .btn-primary, .btn-secondary, .btn-blue, .brut-hover { transition: none !important; }
+}

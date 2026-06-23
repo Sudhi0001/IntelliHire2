@@ -1,0 +1,103 @@
+{
+  "theme_and_archetype": {
+    "domain": "Education, Placement Prep, AI Evaluation",
+    "theme": "Light",
+    "archetype": "Archetype 4 (Swiss & High-Contrast)",
+    "mood": "Authoritative, High-Energy, Focused, Unapologetic",
+    "rationale": "Students preparing for placements need a platform that feels authoritative and serious (to build trust in the AI scoring), yet energetic and distinctive to stand out from boring university portals. Neo-brutalism offers high contrast, data clarity, and youthful tension.",
+    "forbidden_elements": [
+      "Purple gradients",
+      "Teal (#1B93A4)",
+      "Soft blurry shadows",
+      "Inter/Roboto/Open Sans for headings",
+      "Centered symmetry by default"
+    ]
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "IBM Plex Mono",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black uppercase leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold leading-none",
+      "h3": "text-xl sm:text-2xl font-bold leading-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed font-medium",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold"
+    },
+    "rules": "Never use light weights for headings. Use IBM Plex Mono for all numbers, test scores, data tables, and code snippets to evoke 'technical precision'."
+  },
+  "colors": {
+    "background": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "primary": "#FF3B30",
+    "secondary": "#007AFF",
+    "accent": "#FFCC00",
+    "text_primary": "#0A0A0A",
+    "text_secondary": "#52525B",
+    "border": "#0A0A0A",
+    "success": "#34C759",
+    "error": "#FF3B30",
+    "rules": "Borders MUST be 2px or 3px solid black (#0A0A0A). Shadows MUST be hard, offset 4px or 8px with no blur (e.g., box-shadow: 4px 4px 0px #0A0A0A). Do not use soft gradients or glassmorphism. Use flat color blocks."
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-4, p-6, p-8, p-12",
+    "container_padding": "p-6 md:p-8",
+    "grid_strategy": "The Control Room (Dense). Use grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-6 for dashboard. Mobile first: always start grid-cols-1.",
+    "border_radius": "rounded-none or max rounded-sm (2px) to maintain sharp neo-brutalist architecture.",
+    "alignment": "Strict left alignment for data and cards. Optical alignment over geometrical."
+  },
+  "components": {
+    "cards": "Solid background (white or pale color block like pale yellow/blue), 2px solid black border, 4px hard black shadow (offset bottom-right). Hover: Translate-x-[-2px] translate-y-[-2px] and increase shadow to 6px offset.",
+    "buttons": "Primary: Signal Red bg, black text, 2px solid black border, 4px hard black shadow. Hover: bg-black text-white shadow-none translate-y-[2px] translate-x-[2px].",
+    "inputs": "2px black border, white bg, placeholder gray-500. Focus: ring-0, border-blue-600, 4px hard blue shadow.",
+    "charts": "Use Recharts. Stroke widths MUST be 3px. Colors: Signal Red, Klein Blue, Warning Yellow. No area gradients, pure solid fills or thick lines. Tooltips must have 2px black borders and hard shadows.",
+    "tables": "border-collapse, 2px black border on wrapper. Cells have 1px solid black borders (bottom). Header is solid black with white text or bright yellow with black text.",
+    "badges_and_tags": "Square blocks, 1px black border, high contrast background (e.g., bright green for 'Passed', red for 'Needs Work')."
+  },
+  "page_specific_guidelines": {
+    "login_register": "Split screen. Left: Bold typographic statement or hero image. Right: Clean, stark form with oversized inputs.",
+    "dashboard": "Bento Grid Protocol. Top level: 4 big metric cards. Middle: Line chart (Performance) spanning 2-3 cols. Right: Feed/Leaderboard snapshot. Everything tightly packed in borders.",
+    "aptitude_test": "Focus-mode UI. Ultra minimalist. Stark white background, thick black progress bar at the top. High contrast text. Massive countdown timer in monospace font.",
+    "interview_simulator": "Split screen. Left: Video/Avatar area (black container, 2px border). Right: Chat/transcript utilizing monospace font for AI responses.",
+    "resume_analyzer": "Massive drag & drop zone with dashed 2px black border. Highlight matched keywords in neon green blocks, missing in red blocks.",
+    "company_readiness": "Masonry or tight grid of cards. Each card has massive percentage text (e.g., 84%). Logos should be clean SVGs or just bold typographic company names.",
+    "leaderboard": "Dense table, alternating row colors (white and #F4F4F5). 1st place row highlighted in accent yellow.",
+    "career_mentor": "Chat interface. User bubbles: white with black border. AI bubbles: black with white text. Input field massive and chunky at the bottom."
+  },
+  "motion": {
+    "interactions": "Snappy, no easing. Use transition-transform duration-150 ease-out. Hard pop animations. No slow fading.",
+    "hover": "Translate -x and -y by 2px to increase the hard shadow depth. Buttons press down (translate +2px).",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "assets": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "bold or fill weight. Sharp, legible, highly technical."
+    },
+    "images": [
+      {
+        "category": "hero_student",
+        "url": "https://images.pexels.com/photos/16420237/pexels-photo-16420237.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Student in library for auth or landing page hero."
+      },
+      {
+        "category": "interview_office",
+        "url": "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg",
+        "description": "Professional interview scene for simulator promo."
+      },
+      {
+        "category": "resume_desk",
+        "url": "https://images.pexels.com/photos/590044/pexels-photo-590044.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Desk with resume for Resume Analyzer section."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Execute Phase 5 handoff. Follow this JSON for all component and style decisions.",
+    "DO NOT use generic Shadcn styles. Override Shadcn borders to 2px black, remove default soft radius, add hard box-shadows (e.g., shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]).",
+    "All interactive and key informational elements MUST include a 'data-testid' attribute (e.g., data-testid='start-test-button').",
+    "Use pure HTML/Tailwind for structural layouts rather than relying on Shadcn Card wrappers if they restrict the brutalist aesthetic.",
+    "Ensure all text meets APCA/WCAG contrast ratios.",
+    "Install necessary icon libraries: yarn add @phosphor-icons/react."
+  ]
+}
